@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080806">
+<title>MCR-ROOM | Apartemen Serpong Garden</title>
+<style>
+:root{
+--black:#080806;
+--dark:#11110e;
+--gold:#e9c46b;
+--gold2:#b98b32;
+--white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:var(--black);
+color:white;
+}
+a{text-decoration:none;color:inherit}
+header{
+position:sticky;top:0;z-index:99;
+background:#080806f5;
+border-bottom:1px solid #a98235;
+padding:15px 7%;
+display:flex;justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:4px;color:white;margin-top:4px}
+nav{display:flex;gap:23px}
+nav a{font-size:13px;color:#ddd}
+nav a:hover{color:var(--gold)}
+.book-nav{
+background:var(--gold);color:#111;
+padding:11px 18px;border-radius:4px;font-weight:bold
+}
+.hero{
+min-height:580px;
+display:flex;align-items:center;
+padding:80px 8%;
+background:
+linear-gradient(90deg,#000e 0%,#0009 48%,#0002),
+url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800') center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+color:var(--gold);letter-spacing:5px;
+font-size:12px;margin-bottom:22px;
+}
+.hero h1{
+font-size:57px;line-height:1.12;
+margin-bottom:20px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#ddd;line-height:1.9;margin-bottom:28px}
+.btn{
+display:inline-block;background:linear-gradient(120deg,#f6dc91,#bd913b);
+color:#111;padding:15px 25px;
+border-radius:40px;font-weight:bold;
+}
+.btn:hover{filter:brightness(1.12)}
+.btn-outline{
+display:inline-block;border:1px solid var(--gold);
+padding:14px 23px;border-radius:40px;
+margin-left:8px;
+}
+section{padding:75px 8%}
+.heading{text-align:center;margin-bottom:40px}
+.heading small{color:var(--gold);letter-spacing:4px;font-size:11px}
+.heading h2{font-size:32px;margin:12px 0;color:var(--gold)}
+.heading p{font-size:14px;color:#aaa;line-height:1.7}
+.about{
+display:grid;grid-template-columns:1fr 1fr;
+align-items:center;gap:40px;
+}
+.about img{width:100%;height:350px;object-fit:cover;border-radius:12px;border:1px solid var(--gold2)}
+.about h2{color:var(--gold);font-size:32px;margin-bottom:18px}
+.about p{color:#bbb;line-height:1.9;font-size:14px}
+.about .btn{margin-top:24px}
+
+/* PRICELIST */
+.price-section{background:#10100d}
+.price-grid{
+display:grid;grid-template-columns:1fr 1fr;
+gap:22px;max-width:950px;margin:auto;
+}
+.price-card{
+border:2px solid var(--gold2);
+border-radius:18px;overflow:hidden;
+background:#090908;
+}
+.price-head{
+background:linear-gradient(110deg,#f6d98a,#bb8d34);
+color:#080806;text-align:center;
+padding:19px 10px;
+}
+.price-head.weekend{background:linear-gradient(110deg,#e8c46d,#a87927)}
+.price-head h3{font-size:24px}
+.price-head p{font-size:12px;margin-top:5px}
+.price-row{
+display:flex;justify-content:space-between;
+align-items:center;padding:16px 22px;
+border-bottom:1px solid #ffffff16;
+font-size:15px;font-weight:bold;
+}
+.price-row:last-child{border-bottom:0}
+.price-row strong{color:var(--gold);font-size:17px}
+.price-note{
+text-align:center;color:#999;
+font-size:12px;margin-top:22px;
+line-height:1.7;
+}
+
+/* PROMO */
+.promo{
+background:
+linear-gradient(110deg,#000e,#0009),
+url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400') center/cover;
+text-align:center;border-top:1px solid var(--gold2);
+border-bottom:1px solid var(--gold2);
+}
+.promo-box{
+max-width:650px;margin:auto;
+border:2px solid var(--gold);
+border-radius:18px;padding:35px 15px;
+background:#050504dc;
+}
+.promo h2{font-size:30px;color:var(--gold)}
+.promo .time{font-size:23px;margin:20px 0 8px}
+.promo .amount{
+font-size:45px;color:var(--gold);
+font-weight:900;
+}
+.promo p{color:#bbb;font-size:13px;margin:12px 0 25px}
+
+/* FACILITIES */
+.facility-grid{
+display:grid;grid-template-columns:1fr 1fr;
+max-width:900px;margin:auto;
+border:1px solid var(--gold2);
+border-radius:15px;overflow:hidden;
+}
+.facility{
+display:flex;align-items:center;gap:17px;
+padding:23px 25px;
+border-bottom:1px solid #ffffff18;
+}
+.facility:nth-child(odd){border-right:1px solid #ffffff18}
+.facility .ico{
+width:44px;height:44px;flex-shrink:0;
+border:1px solid var(--gold);
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:22px;color:var(--gold);
+}
+.facility strong{font-size:13px;color:white}
+.facility small{display:block;color:#999;font-size:11px;margin-top:5px}
+
+/* GALLERY */
+.gallery{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+.gallery-item{
+border:1px solid #8c682d;
+border-radius:10px;overflow:hidden;
+background:#111;
+}
+.gallery img{
+width:100%;height:230px;
+object-fit:cover;display:block;
+transition:.4s;
+}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-caption{
+padding:14px;color:var(--gold);
+font-size:13px;font-weight:bold;
+}
+.gallery-note{
+text-align:center;font-size:12px;
+color:#999;margin-top:22px;
+}
+
+/* LOCATION */
+.location{text-align:center;background:#10100d}
+.location h2{font-size:29px;color:var(--gold);margin-bottom:15px}
+.location p{color:#aaa;line-height:1.9;margin-bottom:25px}
+
+footer{
+background:#030302;
+border-top:1px solid var(--gold2);
+padding:35px 15px;text-align:center;
+color:#999;font-size:12px;line-height:2;
+}
+footer strong{font-size:20px;color:var(--gold)}
+.wa{
+position:fixed;right:18px;bottom:20px;
+z-index:200;
+background:#20bd61;color:white;
+padding:14px 20px;border-radius:50px;
+display:flex;align-items:center;gap:10px;
+font-weight:bold;box-shadow:0 5px 20px #0008;
+}
+.wa span{font-size:22px}
+@media(max-width:700px){
+header{padding:13px 5%}
+.logo{font-size:20px}
+nav{gap:10px}
+nav a{font-size:10px}
+.book-nav{display:none}
+.hero{min-height:480px;padding:65px 6%}
+.hero h1{font-size:39px}
+section{padding:55px 5%}
+.about{grid-template-columns:1fr}
+.about img{height:240px}
+.price-grid{grid-template-columns:1fr}
+.facility{padding:17px 10px;gap:9px}
+.facility .ico{width:35px;height:35px;font-size:17px}
+.facility strong{font-size:11px}
+.gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery img{height:155px}
+.heading h2{font-size:26px}
+.promo .amount{font-size:38px}
+.wa{right:12px;bottom:14px;padding:12px 16px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+MCR-ROOM
+<small>APARTEMEN SERPONG GARDEN</small>
+</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#harga">Harga</a>
+<a href="#fasilitas">Fasilitas</a>
+<a href="#galeri">Galeri</a>
+</nav>
+<a class="book-nav" href="#booking">BOOK NOW</a>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">WELCOME TO SY-ROOM</div>
+<h1>Stay Comfort,<br><span>Feel at Home.</span></h1>
+<p>
+Nikmati pengalaman menginap nyaman di
+Apartemen Serpong Garden Cisauk.
+Fasilitas lengkap, kamar nyaman dan harga bersahabat.
+</p>
+<a class="btn" href="#harga">LIHAT PRICE LIST</a>
+<a class="btn-outline" href="#galeri">GALERI KAMAR</a>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000" alt="Interior apartemen">
+<div>
+<div class="eyebrow">ABOUT SY-ROOM</div>
+<h2>Hunian Nyaman, Pengalaman Terbaik</h2>
+<p>
+MCR-ROOM hadir untuk memberikan pengalaman
+menginap yang nyaman dan menyenangkan.
+Nikmati berbagai fasilitas apartemen dengan
+pilihan durasi menginap sesuai kebutuhanmu.
+</p>
+<a href="#booking" class="btn">BOOKING SEKARANG</a>
+</div>
+</section>
+
+<!-- PRICE LIST -->
+<section class="price-section" id="harga">
+<div class="heading">
+<small>MCR-ROOM APARTEMEN SERPONG GARDEN</small>
+<h2>PRICE LIST</h2>
+<p>Pilih paket menginap sesuai hari dan durasi pilihanmu.</p>
+</div>
+
+<div class="price-grid">
+<div class="price-card">
+<div class="price-head">
+<h3>WEEKDAY</h3>
+<p>SENIN - KAMIS</p>
+</div>
+<div class="price-row"><span>3 JAM</span><strong>100K</strong></div>
+<div class="price-row"><span>4 JAM</span><strong>130K</strong></div>
+<div class="price-row"><span>6 JAM</span><strong>150K</strong></div>
+<div class="price-row"><span>8 JAM</span><strong>180K</strong></div>
+<div class="price-row"><span>12 JAM</span><strong>200K</strong></div>
+<div class="price-row"><span>24 JAM</span><strong>350K</strong></div>
+</div>
+
+<div class="price-card">
+<div class="price-head weekend">
+<h3>WEEKEND</h3>
+<p>JUMAT - MINGGU</p>
+</div>
+<div class="price-row"><span>3 JAM</span><strong>150K</strong></div>
+<div class="price-row"><span>4 JAM</span><strong>180K</strong></div>
+<div class="price-row"><span>6 JAM</span><strong>200K</strong></div>
+<div class="price-row"><span>8 JAM</span><strong>230K</strong></div>
+<div class="price-row"><span>12 JAM</span><strong>300K</strong></div>
+<div class="price-row"><span>24 JAM</span><strong>450K</strong></div>
+</div>
+</div>
+<div class="price-note">
+*Harga dalam ribuan rupiah. Konfirmasi ketersediaan kamar kepada admin.
+</div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+<div class="promo-box">
+<div class="eyebrow">SPECIAL OFFER</div>
+<h2>PROMO SPESIAL</h2>
+<div class="time">21:00 - 12:00</div>
+<div class="amount">Rp200.000</div>
+<p>Nikmati penawaran spesial MCR-ROOM.</p>
+<a href="#booking" class="btn">AMBIL PROMO</a>
+</div>
+</section>
+
+<!-- FACILITIES -->
+<section id="fasilitas">
+<div class="heading">
+<small>YOUR COMFORT IS OUR PRIORITY</small>
+<h2>FASILITAS</h2>
+<p>Semua yang kamu butuhkan untuk kenyamanan menginap.</p>
+</div>
+
+<div class="facility-grid">
+<div class="facility">
+<div class="ico">🏊</div>
+<div><strong>FREE SWIMMING POOL</strong><small>Kolam renang gratis</small></div>
+</div>
+<div class="facility">
+<div class="ico">❄️</div>
+<div><strong>FULL AC</strong><small>Pendingin ruangan</small></div>
+</div>
+<div class="facility">
+<div class="ico">🏋️</div>
+<div><strong>FREE GYM</strong><small>Akses gym gratis</small></div>
+</div>
+<div class="facility">
+<div class="ico">🧊</div>
+<div><strong>KULKAS</strong><small>Fasilitas lemari pendingin</small></div>
+</div>
+<div class="facility">
+<div class="ico">📶</div>
+<div><strong>FREE WIFI</strong><small>Akses internet</small></div>
+</div>
+<div class="facility">
+<div class="ico">👔</div>
+<div><strong>LEMARI PAKAIAN</strong><small>Penyimpanan pakaian</small></div>
+</div>
+<div class="facility">
+<div class="ico">📺</div>
+<div><strong>TV YOUTUBE</strong><small>Hiburan di dalam kamar</small></div>
+</div>
+<div class="facility">
+<div class="ico">🛋️</div>
+<div><strong>ROOM FURNISH</strong><small>Kamar berperabot</small></div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeri">
+<div class="heading">
+<small>DISCOVER OUR ROOMS</small>
+<h2>GALERI KAMAR</h2>
+<p>Lihat suasana kamar sebelum melakukan reservasi.</p>
+</div>
+<div class="gallery">
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800" alt="Bedroom">
+<div class="gallery-caption">BEDROOM</div>
+</div>
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" alt="Interior">
+<div class="gallery-caption">ROOM INTERIOR</div>
+</div>
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Modern room">
+<div class="gallery-caption">MODERN ROOM</div>
+</div>
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Living room">
+<div class="gallery-caption">LIVING ROOM</div>
+</div>
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="Apartment">
+<div class="gallery-caption">APARTMENT</div>
+</div>
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800" alt="Premium room">
+<div class="gallery-caption">PREMIUM ROOM</div>
+</div>
+</div>
+<div class="gallery-note">
+Foto galeri merupakan ilustrasi sementara dan akan diganti dengan foto asli SY-ROOM.
+</div>
+</section>
+
+<!-- BOOKING -->
+<section class="location" id="booking">
+<div class="eyebrow">RESERVATION & BOOKING</div>
+<h2>BOOK YOUR ROOM NOW</h2>
+<p>
+Tertarik menginap di SY-ROOM?<br>
+Hubungi admin kami untuk booking dan informasi ketersediaan kamar.<br>
+<strong style="color:#e9c46b">Wajib membawa KTP/SIM.</strong>
+</p>
+<a class="btn"
+href="https://wa.me/6288289788692?text=Halo%20Admin%20SY-ROOM%2C%20saya%20ingin%20booking%20kamar.%20Mohon%20informasi%20ketersediaannya."
+target="_blank">
+BOOKING VIA WHATSAPP
+</a>
+</section>
+
+<footer>
+<strong>MCR-ROOM</strong><br>
+APARTEMEN SERPONG - GARDEN CISAUK<br>
+Stay Comfort, Feel at Home.<br>
+WhatsApp: 0882-8978-8692<br><br>
+© 2026 MCR-ROOM. All Rights Reserved.
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa"
+href="https://wa.me/6288289788692?text=Halo%20Admin%20SY-ROOM%2C%20saya%20ingin%20bertanya%20tentang%20booking."
+target="_blank">
+<span>☏</span> CHAT ADMIN
+</a>
+
+</body>
+</html>

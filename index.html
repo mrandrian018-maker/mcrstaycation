@@ -4,443 +4,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080806">
-<title>MCR-ROOM | Apartemen Serpong Garden</title>
+<meta name="theme-color" content="#087dcc">
+<title>MCR STAYCATION | Sewa Apartemen Tangerang</title>
+<meta name="description" content="MCR STAYCATION - Sewa apartemen harian di Tangerang.">
+
 <style>
-:root{
---black:#080806;
---dark:#11110e;
---gold:#e9c46b;
---gold2:#b98b32;
---white:#fff;
+:root {
+  --blue:#087dcc;
+  --blue-dark:#064477;
+  --blue-deep:#061d37;
+  --cyan:#70d4ff;
+  --button:#0797e5;
+  --bg:#f5f8fc;
+  --text:#172438;
+  --muted:#718096;
+  --white:#fff;
+  --line:#e5edf5;
+  --soft:#eaf5fc;
+  --shadow:0 12px 35px rgba(18,57,94,.09);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:var(--black);
-color:white;
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,a{font-family:inherit}
+a{cursor:pointer}
+header{position:sticky;top:0;z-index:100;background:var(--blue);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.navbar{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{color:white;font-size:22px;font-weight:900;letter-spacing:1px}
+.brand span,.footer-brand span{color:var(--cyan)}
+.brand-sub{color:#d7efff;font-size:9px;letter-spacing:2px;margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{text-decoration:none;color:white;font-size:12px;font-weight:bold}
+.nav-links a:hover{color:var(--cyan)}
+.nav-contact{background:white;color:var(--blue)!important;padding:11px 17px;border-radius:30px}
+.hero{min-height:510px;position:relative;display:flex;align-items:center;background:linear-gradient(90deg,#061d37e8 0%,#061d37a8 48%,#061d3750 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat}
+.hero-content{width:1180px;max-width:100%;margin:auto;padding:75px 25px;color:white}
+.hero-tag{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:bold;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,6vw,65px);line-height:1.08;max-width:720px;margin-bottom:20px;letter-spacing:-1.5px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:#e1efff;max-width:550px;font-size:14px;line-height:1.9;margin-bottom:27px}
+.primary-btn{display:inline-block;background:var(--button);color:white;text-decoration:none;border:0;padding:15px 23px;border-radius:7px;font-size:12px;font-weight:bold;letter-spacing:.5px;cursor:pointer;transition:.2s}
+.primary-btn:hover{background:#006cb6;transform:translateY(-2px)}
+.section{max-width:1180px;padding:65px 22px;margin:auto}
+.section-heading{margin-bottom:30px}
+.section-heading small{color:var(--blue);font-size:10px;font-weight:bold;letter-spacing:3px}
+.section-heading h2{font-size:30px;margin:10px 0}
+.section-heading p{font-size:13px;color:var(--muted);line-height:1.7}
+.apartment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.apartment-card{background:white;border-radius:13px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transition:.25s}
+.apartment-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(18,57,94,.15)}
+.card-image{height:220px;position:relative;overflow:hidden;background:var(--soft)}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.apartment-card:hover .card-image img{transform:scale(1.05)}
+.card-badge{position:absolute;top:14px;left:14px;background:white;color:var(--blue);padding:8px 12px;border-radius:30px;font-size:9px;font-weight:bold;letter-spacing:1px}
+.card-badge.upcoming{background:var(--blue);color:white}
+.card-content{padding:21px}
+.card-content h3{font-size:18px;line-height:1.4;margin-bottom:9px}
+.card-content p{color:var(--muted);font-size:12px;line-height:1.7;min-height:40px}
+.card-content .primary-btn{display:block;width:100%;text-align:center;margin-top:18px}
+.info-strip{background:white;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:23px;margin-top:30px}
+.info-item{text-align:center;padding:8px}
+.info-item strong{display:block;color:var(--blue);font-size:14px;margin-bottom:6px}
+.info-item span{color:var(--muted);font-size:11px}
+.detail-page{display:none;max-width:1100px;padding:30px 22px 70px;margin:auto}
+.back-btn{border:1px solid #d8e6f2;background:white;color:var(--blue);padding:12px 17px;border-radius:7px;font-weight:bold;font-size:11px;cursor:pointer;margin-bottom:27px}
+.detail-heading{margin-bottom:25px}
+.detail-heading small{color:var(--blue);letter-spacing:3px;font-size:10px;font-weight:bold}
+.detail-heading h2{font-size:clamp(28px,5vw,42px);margin-top:9px}
+.detail-heading p{color:var(--muted);font-size:13px;margin-top:9px;line-height:1.7}
+.detail-status{display:inline-block;margin-top:12px;padding:8px 13px;border-radius:30px;background:var(--soft);color:var(--blue);font-size:10px;font-weight:bold;letter-spacing:1px}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:30px}
+.photo-card{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.photo-card img{display:block;width:100%;height:155px;object-fit:cover}
+.photo-card p{text-align:center;padding:12px 5px;font-size:10px;font-weight:bold;letter-spacing:.5px}
+.detail-box{background:white;border:1px solid var(--line);border-radius:12px;padding:25px;margin-bottom:22px;box-shadow:var(--shadow)}
+.detail-box h3{font-size:19px;margin-bottom:20px}
+.facility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.facility{background:var(--soft);border-radius:8px;padding:17px 10px;text-align:center;font-size:11px;font-weight:bold;color:var(--text)}
+.facility span{display:block;font-size:23px;margin-bottom:9px}
+.price-columns{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.price-card{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.price-card h4{background:var(--blue);color:white;padding:16px;font-size:13px;letter-spacing:1px}
+.price-list{padding:9px 17px}
+.price-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.price-row:last-child{border-bottom:none}
+.price-row strong{color:var(--blue)}
+.booking-box{background:linear-gradient(120deg,#087dcc,#064477);color:white;border-radius:13px;text-align:center;padding:35px 22px;margin-top:25px}
+.booking-box h3{font-size:24px;margin-bottom:10px}
+.booking-box p{color:#e0f2ff;font-size:13px;line-height:1.8}
+.booking-box a{display:inline-block;margin-top:20px;background:white;color:var(--blue);text-decoration:none;padding:14px 23px;border-radius:7px;font-size:11px;font-weight:bold;position:relative;z-index:2}
+.general-booking{margin-top:30px;background:white;border:1px solid var(--line);border-radius:12px;text-align:center;padding:30px 20px}
+.general-booking h3{font-size:21px;margin-bottom:10px}
+.general-booking p{color:var(--muted);font-size:12px;line-height:1.8}
+.general-booking a{display:inline-block;margin-top:17px}
+footer{background:#081a2d;color:white;padding:40px 20px 25px;text-align:center}
+.footer-brand{font-size:22px;font-weight:900;letter-spacing:1px;margin-bottom:10px}
+footer p{color:#a9c0d7;font-size:11px;line-height:1.9}
+.copyright{border-top:1px solid #20364c;margin-top:25px;padding-top:18px;font-size:10px;color:#7f9ab4}
+@media(max-width:850px){
+.apartment-grid{grid-template-columns:repeat(2,1fr)}
+.photo-grid{grid-template-columns:repeat(2,1fr)}
 }
-a{text-decoration:none;color:inherit}
-header{
-position:sticky;top:0;z-index:99;
-background:#080806f5;
-border-bottom:1px solid #a98235;
-padding:15px 7%;
-display:flex;justify-content:space-between;
-align-items:center;
-}
-.logo{font-size:25px;font-weight:900;color:var(--gold)}
-.logo small{display:block;font-size:9px;letter-spacing:4px;color:white;margin-top:4px}
-nav{display:flex;gap:23px}
-nav a{font-size:13px;color:#ddd}
-nav a:hover{color:var(--gold)}
-.book-nav{
-background:var(--gold);color:#111;
-padding:11px 18px;border-radius:4px;font-weight:bold
-}
-.hero{
-min-height:580px;
-display:flex;align-items:center;
-padding:80px 8%;
-background:
-linear-gradient(90deg,#000e 0%,#0009 48%,#0002),
-url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800') center/cover;
-}
-.hero-content{max-width:650px}
-.eyebrow{
-color:var(--gold);letter-spacing:5px;
-font-size:12px;margin-bottom:22px;
-}
-.hero h1{
-font-size:57px;line-height:1.12;
-margin-bottom:20px;
-}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#ddd;line-height:1.9;margin-bottom:28px}
-.btn{
-display:inline-block;background:linear-gradient(120deg,#f6dc91,#bd913b);
-color:#111;padding:15px 25px;
-border-radius:40px;font-weight:bold;
-}
-.btn:hover{filter:brightness(1.12)}
-.btn-outline{
-display:inline-block;border:1px solid var(--gold);
-padding:14px 23px;border-radius:40px;
-margin-left:8px;
-}
-section{padding:75px 8%}
-.heading{text-align:center;margin-bottom:40px}
-.heading small{color:var(--gold);letter-spacing:4px;font-size:11px}
-.heading h2{font-size:32px;margin:12px 0;color:var(--gold)}
-.heading p{font-size:14px;color:#aaa;line-height:1.7}
-.about{
-display:grid;grid-template-columns:1fr 1fr;
-align-items:center;gap:40px;
-}
-.about img{width:100%;height:350px;object-fit:cover;border-radius:12px;border:1px solid var(--gold2)}
-.about h2{color:var(--gold);font-size:32px;margin-bottom:18px}
-.about p{color:#bbb;line-height:1.9;font-size:14px}
-.about .btn{margin-top:24px}
-
-/* PRICELIST */
-.price-section{background:#10100d}
-.price-grid{
-display:grid;grid-template-columns:1fr 1fr;
-gap:22px;max-width:950px;margin:auto;
-}
-.price-card{
-border:2px solid var(--gold2);
-border-radius:18px;overflow:hidden;
-background:#090908;
-}
-.price-head{
-background:linear-gradient(110deg,#f6d98a,#bb8d34);
-color:#080806;text-align:center;
-padding:19px 10px;
-}
-.price-head.weekend{background:linear-gradient(110deg,#e8c46d,#a87927)}
-.price-head h3{font-size:24px}
-.price-head p{font-size:12px;margin-top:5px}
-.price-row{
-display:flex;justify-content:space-between;
-align-items:center;padding:16px 22px;
-border-bottom:1px solid #ffffff16;
-font-size:15px;font-weight:bold;
-}
-.price-row:last-child{border-bottom:0}
-.price-row strong{color:var(--gold);font-size:17px}
-.price-note{
-text-align:center;color:#999;
-font-size:12px;margin-top:22px;
-line-height:1.7;
-}
-
-/* PROMO */
-.promo{
-background:
-linear-gradient(110deg,#000e,#0009),
-url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400') center/cover;
-text-align:center;border-top:1px solid var(--gold2);
-border-bottom:1px solid var(--gold2);
-}
-.promo-box{
-max-width:650px;margin:auto;
-border:2px solid var(--gold);
-border-radius:18px;padding:35px 15px;
-background:#050504dc;
-}
-.promo h2{font-size:30px;color:var(--gold)}
-.promo .time{font-size:23px;margin:20px 0 8px}
-.promo .amount{
-font-size:45px;color:var(--gold);
-font-weight:900;
-}
-.promo p{color:#bbb;font-size:13px;margin:12px 0 25px}
-
-/* FACILITIES */
-.facility-grid{
-display:grid;grid-template-columns:1fr 1fr;
-max-width:900px;margin:auto;
-border:1px solid var(--gold2);
-border-radius:15px;overflow:hidden;
-}
-.facility{
-display:flex;align-items:center;gap:17px;
-padding:23px 25px;
-border-bottom:1px solid #ffffff18;
-}
-.facility:nth-child(odd){border-right:1px solid #ffffff18}
-.facility .ico{
-width:44px;height:44px;flex-shrink:0;
-border:1px solid var(--gold);
-border-radius:50%;
-display:flex;align-items:center;justify-content:center;
-font-size:22px;color:var(--gold);
-}
-.facility strong{font-size:13px;color:white}
-.facility small{display:block;color:#999;font-size:11px;margin-top:5px}
-
-/* GALLERY */
-.gallery{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:15px;
-}
-.gallery-item{
-border:1px solid #8c682d;
-border-radius:10px;overflow:hidden;
-background:#111;
-}
-.gallery img{
-width:100%;height:230px;
-object-fit:cover;display:block;
-transition:.4s;
-}
-.gallery-item:hover img{transform:scale(1.05)}
-.gallery-caption{
-padding:14px;color:var(--gold);
-font-size:13px;font-weight:bold;
-}
-.gallery-note{
-text-align:center;font-size:12px;
-color:#999;margin-top:22px;
-}
-
-/* LOCATION */
-.location{text-align:center;background:#10100d}
-.location h2{font-size:29px;color:var(--gold);margin-bottom:15px}
-.location p{color:#aaa;line-height:1.9;margin-bottom:25px}
-
-footer{
-background:#030302;
-border-top:1px solid var(--gold2);
-padding:35px 15px;text-align:center;
-color:#999;font-size:12px;line-height:2;
-}
-footer strong{font-size:20px;color:var(--gold)}
-.wa{
-position:fixed;right:18px;bottom:20px;
-z-index:200;
-background:#20bd61;color:white;
-padding:14px 20px;border-radius:50px;
-display:flex;align-items:center;gap:10px;
-font-weight:bold;box-shadow:0 5px 20px #0008;
-}
-.wa span{font-size:22px}
-@media(max-width:700px){
-header{padding:13px 5%}
-.logo{font-size:20px}
-nav{gap:10px}
-nav a{font-size:10px}
-.book-nav{display:none}
-.hero{min-height:480px;padding:65px 6%}
+@media(max-width:560px){
+.navbar{padding:14px 16px}
+.brand{font-size:18px}
+.nav-links{gap:0}
+.nav-links a:not(.nav-contact){display:none}
+.hero{min-height:440px;background-position:center}
+.hero-content{padding:60px 20px}
 .hero h1{font-size:39px}
-section{padding:55px 5%}
-.about{grid-template-columns:1fr}
-.about img{height:240px}
-.price-grid{grid-template-columns:1fr}
-.facility{padding:17px 10px;gap:9px}
-.facility .ico{width:35px;height:35px;font-size:17px}
-.facility strong{font-size:11px}
-.gallery{grid-template-columns:repeat(2,1fr);gap:10px}
-.gallery img{height:155px}
-.heading h2{font-size:26px}
-.promo .amount{font-size:38px}
-.wa{right:12px;bottom:14px;padding:12px 16px;font-size:12px}
+.section{padding:48px 16px}
+.section-heading h2{font-size:25px}
+.apartment-grid{grid-template-columns:1fr;gap:17px}
+.card-image{height:220px}
+.info-strip{grid-template-columns:1fr;gap:7px}
+.detail-page{padding:22px 15px 50px}
+.photo-card img{height:125px}
+.facility-grid{grid-template-columns:repeat(2,1fr)}
+.price-columns{grid-template-columns:1fr}
+.detail-box{padding:19px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<div class="logo">
-MCR-ROOM
-<small>APARTEMEN SERPONG GARDEN</small>
-</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#harga">Harga</a>
-<a href="#fasilitas">Fasilitas</a>
-<a href="#galeri">Galeri</a>
+<nav class="navbar">
+  <div>
+    <div class="brand">MCR <span>STAYCATION</span></div>
+    <div class="brand-sub">APARTEMEN AREA TANGERANG</div>
+  </div>
+  <div class="nav-links">
+    <a href="#homePage" onclick="goHome()">BERANDA</a>
+    <a href="#apartments" onclick="goHome()">APARTEMEN</a>
+    <a class="nav-contact" href="https://wa.me/6288289788692?text=Halo%20Admin%20MCR%20STAYCATION%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener">HUBUNGI ADMIN</a>
+  </div>
 </nav>
-<a class="book-nav" href="#booking">BOOK NOW</a>
 </header>
 
-<!-- HERO -->
-<div class="hero" id="home">
-<div class="hero-content">
-<div class="eyebrow">WELCOME TO SY-ROOM</div>
-<h1>Stay Comfort,<br><span>Feel at Home.</span></h1>
-<p>
-Nikmati pengalaman menginap nyaman di
-Apartemen Serpong Garden Cisauk.
-Fasilitas lengkap, kamar nyaman dan harga bersahabat.
-</p>
-<a class="btn" href="#harga">LIHAT PRICE LIST</a>
-<a class="btn-outline" href="#galeri">GALERI KAMAR</a>
-</div>
-</div>
-
-<!-- ABOUT -->
-<section class="about">
-<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000" alt="Interior apartemen">
-<div>
-<div class="eyebrow">ABOUT SY-ROOM</div>
-<h2>Hunian Nyaman, Pengalaman Terbaik</h2>
-<p>
-MCR-ROOM hadir untuk memberikan pengalaman
-menginap yang nyaman dan menyenangkan.
-Nikmati berbagai fasilitas apartemen dengan
-pilihan durasi menginap sesuai kebutuhanmu.
-</p>
-<a href="#booking" class="btn">BOOKING SEKARANG</a>
-</div>
+<main id="homePage">
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">WELCOME TO MCR STAYCATION</div>
+    <h1>SEWA APARTEMEN<br><span>TANGERANG</span></h1>
+    <p>Temukan pengalaman menginap yang nyaman bersama MCR STAYCATION. Berbagai pilihan apartemen dengan fasilitas lengkap dan harga yang bersahabat untuk waktu istirahat terbaik Anda.</p>
+    <a href="#apartments" class="primary-btn">JELAJAHI APARTEMEN →</a>
+  </div>
 </section>
 
-<!-- PRICE LIST -->
-<section class="price-section" id="harga">
-<div class="heading">
-<small>MCR-ROOM APARTEMEN SERPONG GARDEN</small>
-<h2>PRICE LIST</h2>
-<p>Pilih paket menginap sesuai hari dan durasi pilihanmu.</p>
-</div>
+<section class="section" id="apartments">
+  <div class="section-heading">
+    <small>OUR APARTMENT COLLECTION</small>
+    <h2>Pilihan Apartemen</h2>
+    <p>Pilih lokasi favorit Anda dan temukan unit yang sesuai dengan kebutuhan.</p>
+  </div>
+  <div class="apartment-grid" id="apartmentGrid"></div>
 
-<div class="price-grid">
-<div class="price-card">
-<div class="price-head">
-<h3>WEEKDAY</h3>
-<p>SENIN - KAMIS</p>
-</div>
-<div class="price-row"><span>3 JAM</span><strong>100K</strong></div>
-<div class="price-row"><span>4 JAM</span><strong>130K</strong></div>
-<div class="price-row"><span>6 JAM</span><strong>150K</strong></div>
-<div class="price-row"><span>8 JAM</span><strong>180K</strong></div>
-<div class="price-row"><span>12 JAM</span><strong>200K</strong></div>
-<div class="price-row"><span>24 JAM</span><strong>350K</strong></div>
-</div>
+  <div class="info-strip">
+    <div class="info-item"><strong>8 PILIHAN LOKASI</strong><span>Beragam pilihan apartemen Tangerang</span></div>
+    <div class="info-item"><strong>BOOKING MUDAH</strong><span>Reservasi langsung melalui WhatsApp</span></div>
+    <div class="info-item"><strong>HARGA TERJANGKAU</strong><span>Pilihan durasi sewa yang fleksibel</span></div>
+  </div>
 
-<div class="price-card">
-<div class="price-head weekend">
-<h3>WEEKEND</h3>
-<p>JUMAT - MINGGU</p>
-</div>
-<div class="price-row"><span>3 JAM</span><strong>150K</strong></div>
-<div class="price-row"><span>4 JAM</span><strong>180K</strong></div>
-<div class="price-row"><span>6 JAM</span><strong>200K</strong></div>
-<div class="price-row"><span>8 JAM</span><strong>230K</strong></div>
-<div class="price-row"><span>12 JAM</span><strong>300K</strong></div>
-<div class="price-row"><span>24 JAM</span><strong>450K</strong></div>
-</div>
-</div>
-<div class="price-note">
-*Harga dalam ribuan rupiah. Konfirmasi ketersediaan kamar kepada admin.
-</div>
+  <div class="general-booking">
+    <h3>Ingin Melakukan Reservasi?</h3>
+    <p>Hubungi admin MCR STAYCATION untuk informasi unit dan ketersediaan tanggal.</p>
+    <a class="primary-btn" href="https://wa.me/6288289788692?text=Halo%20Admin%20MCR%20STAYCATION%2C%20saya%20ingin%20booking%20apartemen." target="_blank" rel="noopener">CHAT ADMIN WHATSAPP</a>
+  </div>
 </section>
+</main>
 
-<!-- PROMO -->
-<section class="promo">
-<div class="promo-box">
-<div class="eyebrow">SPECIAL OFFER</div>
-<h2>PROMO SPESIAL</h2>
-<div class="time">21:00 - 12:00</div>
-<div class="amount">Rp200.000</div>
-<p>Nikmati penawaran spesial MCR-ROOM.</p>
-<a href="#booking" class="btn">AMBIL PROMO</a>
-</div>
-</section>
+<section class="detail-page" id="detailPage">
+  <button class="back-btn" type="button" onclick="goHome()">← KEMBALI KE APARTEMEN</button>
+  <div class="detail-heading">
+    <small>MCR STAYCATION / DETAIL UNIT</small>
+    <h2 id="detailName"></h2>
+    <p id="detailDescription"></p>
+    <div class="detail-status" id="detailStatus" style="display:none">SEGERA HADIR</div>
+  </div>
+  <div class="photo-grid" id="photoGrid"></div>
 
-<!-- FACILITIES -->
-<section id="fasilitas">
-<div class="heading">
-<small>YOUR COMFORT IS OUR PRIORITY</small>
-<h2>FASILITAS</h2>
-<p>Semua yang kamu butuhkan untuk kenyamanan menginap.</p>
-</div>
+  <div class="detail-box">
+    <h3>Fasilitas Unit</h3>
+    <div class="facility-grid">
+      <div class="facility"><span>👔</span>LEMARI PAKAIAN</div>
+      <div class="facility"><span>🛋️</span>ROOM FURNISH</div>
+      <div class="facility"><span>❄️</span>ROOM FULL AC</div>
+      <div class="facility"><span>🧊</span>KULKAS</div>
+      <div class="facility"><span>📺</span>TV YOUTUBE</div>
+      <div class="facility"><span>📶</span>FREE WIFI</div>
+    </div>
+  </div>
 
-<div class="facility-grid">
-<div class="facility">
-<div class="ico">🏊</div>
-<div><strong>FREE SWIMMING POOL</strong><small>Kolam renang gratis</small></div>
-</div>
-<div class="facility">
-<div class="ico">❄️</div>
-<div><strong>FULL AC</strong><small>Pendingin ruangan</small></div>
-</div>
-<div class="facility">
-<div class="ico">🏋️</div>
-<div><strong>FREE GYM</strong><small>Akses gym gratis</small></div>
-</div>
-<div class="facility">
-<div class="ico">🧊</div>
-<div><strong>KULKAS</strong><small>Fasilitas lemari pendingin</small></div>
-</div>
-<div class="facility">
-<div class="ico">📶</div>
-<div><strong>FREE WIFI</strong><small>Akses internet</small></div>
-</div>
-<div class="facility">
-<div class="ico">👔</div>
-<div><strong>LEMARI PAKAIAN</strong><small>Penyimpanan pakaian</small></div>
-</div>
-<div class="facility">
-<div class="ico">📺</div>
-<div><strong>TV YOUTUBE</strong><small>Hiburan di dalam kamar</small></div>
-</div>
-<div class="facility">
-<div class="ico">🛋️</div>
-<div><strong>ROOM FURNISH</strong><small>Kamar berperabot</small></div>
-</div>
-</div>
-</section>
+  <div class="detail-box">
+    <h3>Daftar Harga Sewa</h3>
+    <div class="price-columns">
+      <div class="price-card">
+        <h4>WEEKDAY</h4>
+        <div class="price-list">
+          <div class="price-row"><span>3 JAM</span><strong>100K</strong></div>
+          <div class="price-row"><span>4 JAM</span><strong>130K</strong></div>
+          <div class="price-row"><span>6 JAM</span><strong>150K</strong></div>
+          <div class="price-row"><span>8 JAM</span><strong>180K</strong></div>
+          <div class="price-row"><span>12 JAM</span><strong>200K</strong></div>
+          <div class="price-row"><span>24 JAM</span><strong>350K</strong></div>
+        </div>
+      </div>
+      <div class="price-card">
+        <h4>WEEKEND DAY</h4>
+        <div class="price-list">
+          <div class="price-row"><span>3 JAM</span><strong>150K</strong></div>
+          <div class="price-row"><span>4 JAM</span><strong>180K</strong></div>
+          <div class="price-row"><span>6 JAM</span><strong>200K</strong></div>
+          <div class="price-row"><span>8 JAM</span><strong>230K</strong></div>
+          <div class="price-row"><span>12 JAM</span><strong>300K</strong></div>
+          <div class="price-row"><span>24 JAM</span><strong>450K</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<!-- GALLERY -->
-<section id="galeri">
-<div class="heading">
-<small>DISCOVER OUR ROOMS</small>
-<h2>GALERI KAMAR</h2>
-<p>Lihat suasana kamar sebelum melakukan reservasi.</p>
-</div>
-<div class="gallery">
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800" alt="Bedroom">
-<div class="gallery-caption">BEDROOM</div>
-</div>
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" alt="Interior">
-<div class="gallery-caption">ROOM INTERIOR</div>
-</div>
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Modern room">
-<div class="gallery-caption">MODERN ROOM</div>
-</div>
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800" alt="Living room">
-<div class="gallery-caption">LIVING ROOM</div>
-</div>
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="Apartment">
-<div class="gallery-caption">APARTMENT</div>
-</div>
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800" alt="Premium room">
-<div class="gallery-caption">PREMIUM ROOM</div>
-</div>
-</div>
-<div class="gallery-note">
-Foto galeri merupakan ilustrasi sementara dan akan diganti dengan foto asli SY-ROOM.
-</div>
-</section>
-
-<!-- BOOKING -->
-<section class="location" id="booking">
-<div class="eyebrow">RESERVATION & BOOKING</div>
-<h2>BOOK YOUR ROOM NOW</h2>
-<p>
-Tertarik menginap di SY-ROOM?<br>
-Hubungi admin kami untuk booking dan informasi ketersediaan kamar.<br>
-<strong style="color:#e9c46b">Wajib membawa KTP/SIM.</strong>
-</p>
-<a class="btn"
-href="https://wa.me/6288289788692?text=Halo%20Admin%20SY-ROOM%2C%20saya%20ingin%20booking%20kamar.%20Mohon%20informasi%20ketersediaannya."
-target="_blank">
-BOOKING VIA WHATSAPP
-</a>
+  <div class="booking-box">
+    <h3>Booking Apartemen Sekarang</h3>
+    <p id="bookingDescription">Tertarik menginap di unit ini?<br>Hubungi admin MCR STAYCATION untuk reservasi dan informasi ketersediaan.</p>
+    <a id="detailBooking" href="https://wa.me/6288289788692" target="_blank" rel="noopener">BOOKING VIA WHATSAPP →</a>
+  </div>
 </section>
 
 <footer>
-<strong>MCR-ROOM</strong><br>
-APARTEMEN SERPONG - GARDEN CISAUK<br>
-Stay Comfort, Feel at Home.<br>
-WhatsApp: 0882-8978-8692<br><br>
-© 2026 MCR-ROOM. All Rights Reserved.
+  <div class="footer-brand">MCR <span>STAYCATION</span></div>
+  <p>SEWA APARTEMEN TANGERANG</p>
+  <p>Comfort • Privacy • Staycation</p>
+  <div class="copyright">© 2026 MCR STAYCATION. All Rights Reserved.</div>
 </footer>
 
-<!-- FLOATING WHATSAPP -->
-<a class="wa"
-href="https://wa.me/6288289788692?text=Halo%20Admin%20SY-ROOM%2C%20saya%20ingin%20bertanya%20tentang%20booking."
-target="_blank">
-<span>☏</span> CHAT ADMIN
-</a>
+<script>
+const WA_NUMBER = "6288289788692";
 
+const commonPhotos = [
+  ["KAMAR TIDUR","https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=85"],
+  ["RUANG TAMU","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85"],
+  ["DAPUR","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85"],
+  ["KAMAR MANDI","https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=85"]
+];
+
+const apartments = [
+  {
+    name:"APARTEMEN SERPONG GARDEN",
+    image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+    description:"Pilihan staycation nyaman di kawasan Serpong Garden.",
+    photos:commonPhotos
+  },
+  {
+    name:"APARTEMEN TREEPARKCITY",
+    image:"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85",
+    description:"Pilihan apartemen untuk staycation yang menyenangkan.",
+    photos:commonPhotos
+  },
+  {
+    name:"APARTEMEN AVENUE19",
+    image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+    description:"Apartemen modern untuk pengalaman menginap yang nyaman.",
+    photos:commonPhotos
+  },
+  {
+    name:"APARTEMEN MODERLAND",
+    image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+    description:"Tempat nyaman untuk beristirahat dan menikmati waktu bersama.",
+    photos:commonPhotos
+  },
+  {
+    name:"APARTEMEN MAJESTIC POINT",
+    image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+    description:"Nikmati pengalaman menginap dengan unit yang nyaman.",
+    photos:commonPhotos
+  },
+  {
+    name:"APARTEMEN SEGERA HADIR",
+    upcoming:true,
+    image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+    description:"Pilihan apartemen baru MCR STAYCATION. Segera hadir!",
+    photos:commonPhotos
+  },
+  {
+    name:"APARTEMEN SEGERA HADIR",
+    upcoming:true,
+    image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+    description:"Pilihan apartemen baru MCR STAYCATION. Segera hadir!",
+    photos:commonPhotos
+  },
+  {
+    name:"APARTEMEN SEGERA HADIR",
+    upcoming:true,
+    image:"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85",
+    description:"Pilihan apartemen baru MCR STAYCATION. Segera hadir!",
+    photos:commonPhotos
+  }
+];
+
+function whatsappLink(message){
+  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+}
+
+function renderApartments(){
+  const grid = document.getElementById("apartmentGrid");
+
+  grid.innerHTML = apartments.map((apt,index) => `
+    <article class="apartment-card">
+      <div class="card-image">
+        <img src="${apt.image}" alt="${apt.name}" loading="lazy">
+        <div class="card-badge ${apt.upcoming ? "upcoming" : ""}">
+          ${apt.upcoming ? "SEGERA HADIR" : "MCR STAYCATION"}
+        </div>
+      </div>
+      <div class="card-content">
+        <h3>${apt.name}</h3>
+        <p>${apt.description}</p>
+        <button class="primary-btn" type="button" style="width:100%;margin-top:18px"
+          onclick="showDetail(${index})">
+          LIHAT TIPE & HARGA
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function showDetail(index){
+  const apt = apartments[index];
+
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("detailPage").style.display = "block";
+
+  document.getElementById("detailName").textContent = apt.name;
+  document.getElementById("detailDescription").textContent = apt.description;
+
+  const status = document.getElementById("detailStatus");
+  status.style.display = apt.upcoming ? "inline-block" : "none";
+
+  document.getElementById("photoGrid").innerHTML = apt.photos.map(photo => `
+    <div class="photo-card">
+      <img src="${photo[1]}" alt="${photo[0]}" loading="lazy">
+      <p>${photo[0]}</p>
+    </div>
+  `).join("");
+
+  const booking = document.getElementById("detailBooking");
+  const bookingDescription = document.getElementById("bookingDescription");
+
+  if(apt.upcoming){
+    bookingDescription.innerHTML = "Lokasi ini segera hadir di MCR STAYCATION.<br>Hubungi admin untuk mendapatkan informasi terbaru.";
+  }else{
+    bookingDescription.innerHTML = "Tertarik menginap di unit ini?<br>Hubungi admin MCR STAYCATION untuk reservasi dan informasi ketersediaan.";
+  }
+
+  booking.href = whatsappLink(
+    "Halo Admin MCR STAYCATION, saya tertarik dengan " + apt.name +
+    ". Mohon informasi harga, ketersediaan unit, dan cara booking. Terima kasih."
+  );
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+  document.getElementById("detailPage").style.display = "none";
+  document.getElementById("homePage").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderApartments();
+</script>
 </body>
 </html>
